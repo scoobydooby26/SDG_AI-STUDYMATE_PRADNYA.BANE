@@ -1,10 +1,16 @@
-// NAVIGATION
+"use strict";
+
+// SECTION NAVIGATION
 function showSection(id) {
     document.querySelectorAll(".section").forEach(section => {
-        section.classList.add("hidden");
+        section.classList.remove("active");
     });
 
-    document.getElementById(id).classList.remove("hidden");
+    const selectedSection = document.getElementById(id);
+
+    if (selectedSection) {
+        selectedSection.classList.add("active");
+    }
 
     document.querySelectorAll(".nav").forEach(button => {
         button.classList.remove("active");
@@ -19,10 +25,10 @@ function showSection(id) {
 }
 
 
-// CHAT ASSISTANT
+// STUDY ASSISTANT
 const knowledge = [
     {
-        words: ["hello", "hi", "hey","Hello","Hi","Hey"],
+        words: ["hello", "hi", "hey"],
         answer: "Hello! Welcome to StudyMate! How can I help you?"
     },
     {
@@ -105,110 +111,118 @@ function sendMessage() {
 
 // STUDY NOTES
 const notes = {
-    python: `<h3>Python Basics</h3>
-    <p>Python is a high-level, interpreted programming language created by Guido van Rossum.</p>
-    <h4>Features of Python</h4>
-    <ul>
-    <li>Easy to learn and understand.</li>
-    <li>Simple and readable syntax.</li>
-    <li>Supports object-oriented programming.</li>
-    <li>Open-source and portable.</li>
-    <li>Large collection of libraries.</li>
-    </ul>
-    <h4>Applications</h4>
-    <ul>
-    <li>Artificial Intelligence</li>
-    <li>Machine Learning</li>
-    <li>Web Development</li>
-    <li>Data Science</li>
-    <li>Automation</li>
-    </ul>
-    <h4>Basic Example</h4>
-    <pre>print("Hello World")</pre>
-    <p>The print() function displays output on the screen.</p>`,
+    python: `
+        <h3>Python Basics</h3>
+        <p>Python is a high-level, interpreted programming language created by Guido van Rossum.</p>
+        <h4>Features of Python</h4>
+        <ul>
+            <li>Easy to learn and understand.</li>
+            <li>Simple and readable syntax.</li>
+            <li>Supports object-oriented programming.</li>
+            <li>Open-source and portable.</li>
+            <li>Large collection of libraries.</li>
+        </ul>
+        <h4>Applications</h4>
+        <ul>
+            <li>Artificial Intelligence</li>
+            <li>Machine Learning</li>
+            <li>Web Development</li>
+            <li>Data Science</li>
+            <li>Automation</li>
+        </ul>
+        <h4>Basic Example</h4>
+        <pre>print("Hello World")</pre>
+        <p>The print() function displays output on the screen.</p>
+    `,
 
-    ai: `<h3>Artificial Intelligence</h3>
-    <p>AI is a branch of computer science that enables machines to perform tasks that normally require human intelligence.</p>
-    <h4>Features of AI</h4>
-    <ul>
-    <li>Learning from data.</li>
-    <li>Problem-solving.</li>
-    <li>Decision-making.</li>
-    <li>Understanding language.</li>
-    </ul>
-    <h4>Types of AI</h4>
-    <ul>
-    <li>Narrow AI: Performs specific tasks.</li>
-    <li>General AI: A theoretical AI capable of performing various intellectual tasks.</li>
-    <li>Super AI: A theoretical form of AI exceeding human intelligence.</li>
-    </ul>
-    <h4>Applications</h4>
-    <ul>
-    <li>Voice assistants.</li>
-    <li>Chatbots.</li>
-    <li>Self-driving vehicles.</li>
-    <li>Healthcare.</li>
-    <li>Recommendation systems.</li>
-    </ul>`,
+    ai: `
+        <h3>Artificial Intelligence</h3>
+        <p>AI is a branch of computer science that enables machines to perform tasks that normally require human intelligence.</p>
+        <h4>Features of AI</h4>
+        <ul>
+            <li>Learning from data.</li>
+            <li>Problem-solving.</li>
+            <li>Decision-making.</li>
+            <li>Understanding language.</li>
+        </ul>
+        <h4>Types of AI</h4>
+        <ul>
+            <li>Narrow AI: Performs specific tasks.</li>
+            <li>General AI: A theoretical AI capable of performing various intellectual tasks.</li>
+            <li>Super AI: A theoretical form of AI exceeding human intelligence.</li>
+        </ul>
+        <h4>Applications</h4>
+        <ul>
+            <li>Voice assistants.</li>
+            <li>Chatbots.</li>
+            <li>Self-driving vehicles.</li>
+            <li>Healthcare.</li>
+            <li>Recommendation systems.</li>
+        </ul>
+    `,
 
-    html: `<h3>HTML and CSS</h3>
-    <h4>HTML</h4>
-    <p>HTML stands for HyperText Markup Language. It creates the structure of web pages.</p>
-    <h4>Common HTML Tags</h4>
-    <ul>
-    <li>&lt;h1&gt; - Heading.</li>
-    <li>&lt;p&gt; - Paragraph.</li>
-    <li>&lt;a&gt; - Hyperlink.</li>
-    <li>&lt;img&gt; - Image.</li>
-    <li>&lt;div&gt; - Container.</li>
-    </ul>
-    <h4>CSS</h4>
-    <p>CSS stands for Cascading Style Sheets. It controls the appearance and layout of web pages.</p>
-    <h4>CSS Properties</h4>
-    <ul>
-    <li>color - Changes text colour.</li>
-    <li>background - Sets background.</li>
-    <li>font-size - Changes text size.</li>
-    <li>margin - Adds outer spacing.</li>
-    <li>padding - Adds inner spacing.</li>
-    </ul>`,
+    html: `
+        <h3>HTML and CSS</h3>
+        <h4>HTML</h4>
+        <p>HTML stands for HyperText Markup Language. It creates the structure of web pages.</p>
+        <h4>Common HTML Tags</h4>
+        <ul>
+            <li>&lt;h1&gt; - Heading.</li>
+            <li>&lt;p&gt; - Paragraph.</li>
+            <li>&lt;a&gt; - Hyperlink.</li>
+            <li>&lt;img&gt; - Image.</li>
+            <li>&lt;div&gt; - Container.</li>
+        </ul>
+        <h4>CSS</h4>
+        <p>CSS stands for Cascading Style Sheets. It controls the appearance and layout of web pages.</p>
+        <h4>CSS Properties</h4>
+        <ul>
+            <li>color - Changes text colour.</li>
+            <li>background - Sets background.</li>
+            <li>font-size - Changes text size.</li>
+            <li>margin - Adds outer spacing.</li>
+            <li>padding - Adds inner spacing.</li>
+        </ul>
+    `,
 
-    dbms: `<h3>Database Management System</h3>
-    <p>DBMS is software used to create, store, organise and manage data in a database.</p>
-    <h4>Features</h4>
-    <ul>
-    <li>Data security.</li>
-    <li>Data organisation.</li>
-    <li>Data backup and recovery.</li>
-    <li>Reduced data duplication.</li>
-    <li>Easy data retrieval.</li>
-    </ul>
-    <h4>Types of DBMS</h4>
-    <ul>
-    <li>Hierarchical DBMS.</li>
-    <li>Network DBMS.</li>
-    <li>Relational DBMS.</li>
-    <li>Object-oriented DBMS.</li>
-    </ul>
-    <h4>Examples</h4>
-    <ul>
-    <li>MySQL</li>
-    <li>Oracle</li>
-    <li>Microsoft SQL Server</li>
-    <li>PostgreSQL</li>
-    </ul>
-    <h4>SQL</h4>
-    <p>SQL stands for Structured Query Language. It is used to communicate with relational databases.</p>`
+    dbms: `
+        <h3>Database Management System</h3>
+        <p>DBMS is software used to create, store, organise and manage data in a database.</p>
+        <h4>Features</h4>
+        <ul>
+            <li>Data security.</li>
+            <li>Data organisation.</li>
+            <li>Data backup and recovery.</li>
+            <li>Reduced data duplication.</li>
+            <li>Easy data retrieval.</li>
+        </ul>
+        <h4>Types of DBMS</h4>
+        <ul>
+            <li>Hierarchical DBMS.</li>
+            <li>Network DBMS.</li>
+            <li>Relational DBMS.</li>
+            <li>Object-oriented DBMS.</li>
+        </ul>
+        <h4>Examples</h4>
+        <ul>
+            <li>MySQL</li>
+            <li>Oracle</li>
+            <li>Microsoft SQL Server</li>
+            <li>PostgreSQL</li>
+        </ul>
+        <h4>SQL</h4>
+        <p>SQL stands for Structured Query Language. It is used to communicate with relational databases.</p>
+    `
 };
 
 function showNote(subject) {
-    document.getElementById("noteContent").innerHTML = notes[subject];
+    document.getElementById("noteContent").innerHTML =
+        notes[subject] || "Notes not found.";
 }
 
 
-// FOUR DIFFERENT QUIZZES
+// QUIZ QUESTIONS
 const quizData = {
-
     python: [
         {
             q: "Who created Python?",
@@ -323,11 +337,28 @@ const quizData = {
 };
 
 
-// SELECT AND OPEN QUIZ
+// QUIZ MENU
 let currentQuiz = [];
+let currentSubject = "";
 
+function showQuizMenu() {
+    const area = document.getElementById("quizArea");
+
+    area.innerHTML = `
+        <div class="card">
+            <h3>Choose Your Quiz</h3>
+            <button onclick="selectQuiz('python')">Python Basics</button>
+            <button onclick="selectQuiz('ai')">Artificial Intelligence</button>
+            <button onclick="selectQuiz('html')">HTML & CSS</button>
+            <button onclick="selectQuiz('dbms')">DBMS</button>
+        </div>
+    `;
+}
+
+
+// OPEN QUIZ
 function selectQuiz(subject) {
-
+    currentSubject = subject;
     currentQuiz = quizData[subject];
 
     if (!currentQuiz) {
@@ -335,72 +366,104 @@ function selectQuiz(subject) {
         return;
     }
 
-    let html = `<h3>${subject.toUpperCase()} Quiz</h3>`;
+    const area = document.getElementById("quizArea");
+    area.innerHTML = "";
 
-    currentQuiz.forEach((q, index) => {
+    const heading = document.createElement("h3");
+    heading.textContent = subject.toUpperCase() + " Quiz";
+    area.appendChild(heading);
 
-        html += `
-        <div class="quiz-question">
-            <b>${index + 1}. ${q.q}</b>
-        `;
+    currentQuiz.forEach((question, index) => {
+        const card = document.createElement("div");
+        card.className = "quiz-question";
 
-        q.options.forEach((option, i) => {
+        const questionText = document.createElement("b");
+        questionText.textContent = (index + 1) + ". " + question.q;
+        card.appendChild(questionText);
 
-            html += `
-            <label>
-                <input type="radio" name="q${index}" value="${i}">
-                ${option}
-            </label>
-            `;
+        question.options.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            const radio = document.createElement("input");
 
+            radio.type = "radio";
+            radio.name = "q" + index;
+            radio.value = optionIndex;
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(option));
+
+            card.appendChild(label);
         });
 
-        html += `</div>`;
-
+        area.appendChild(card);
     });
 
-    html += `
-        <button onclick="checkQuiz()">Submit Answers</button>
-        <button onclick="resetQuiz()">Back to Quizzes</button>
-        <h3 id="quizResult"></h3>
-    `;
+    const submitButton = document.createElement("button");
+    submitButton.textContent = "Submit Answers";
+    submitButton.onclick = checkQuiz;
+    area.appendChild(submitButton);
 
-    document.getElementById("quizArea").innerHTML = html;
+    const backButton = document.createElement("button");
+    backButton.textContent = "Back to Quizzes";
+    backButton.onclick = showQuizMenu;
+    area.appendChild(backButton);
+
+    const result = document.createElement("h3");
+    result.id = "quizResult";
+    area.appendChild(result);
 }
 
 
-// CHECK ANSWERS
+// CHECK QUIZ
 function checkQuiz() {
-
     let score = 0;
+    let unanswered = 0;
 
-    currentQuiz.forEach((q, index) => {
-
+    currentQuiz.forEach((question, index) => {
         const selected = document.querySelector(
             `input[name="q${index}"]:checked`
         );
 
-        if (selected && Number(selected.value) === q.correct) {
+        if (!selected) {
+            unanswered++;
+        } else if (Number(selected.value) === question.correct) {
             score++;
         }
-
     });
 
+    if (unanswered > 0) {
+        alert("Please answer all questions before submitting!");
+        return;
+    }
+
     document.getElementById("quizResult").textContent =
-        `You scored ${score} out of ${currentQuiz.length}! 🎉`;
+        "🎉 Quiz Completed! Your Score: " +
+        score + " / " + currentQuiz.length;
 
-}
+    document.querySelectorAll(
+        '#quizArea input[type="radio"]'
+    ).forEach(input => {
+        input.disabled = true;
+    });
 
+    const submitButton = document.querySelector(
+        '#quizArea button'
+    );
 
-// BACK TO QUIZ SELECTION
-function resetQuiz() {
-    document.getElementById("quizArea").innerHTML = "";
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
+
+    const retakeButton = document.createElement("button");
+    retakeButton.textContent = "Retake Quiz";
+    retakeButton.onclick = () => selectQuiz(currentSubject);
+
+    document.getElementById("quizArea").appendChild(retakeButton);
 }
 
 
 // STUDY PLANNER
 function addTask() {
-
     const input = document.getElementById("taskInput");
     const task = input.value.trim();
 
@@ -410,18 +473,22 @@ function addTask() {
     }
 
     const li = document.createElement("li");
-
     const span = document.createElement("span");
     span.textContent = task;
 
-    const remove = document.createElement("button");
-    remove.textContent = "Remove";
-    remove.onclick = () => li.remove();
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.onclick = () => li.remove();
 
     li.appendChild(span);
-    li.appendChild(remove);
+    li.appendChild(removeButton);
 
     document.getElementById("taskList").appendChild(li);
-
     input.value = "";
 }
+
+
+// SHOW QUIZ MENU WHEN PAGE LOADS
+document.addEventListener("DOMContentLoaded", function () {
+    showQuizMenu();
+});
