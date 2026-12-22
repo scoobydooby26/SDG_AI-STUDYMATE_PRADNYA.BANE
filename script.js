@@ -3,12 +3,14 @@
 // SECTION NAVIGATION
 function showSection(id) {
     document.querySelectorAll(".section").forEach(section => {
+        section.classList.add("hidden");
         section.classList.remove("active");
     });
 
     const selectedSection = document.getElementById(id);
 
     if (selectedSection) {
+        selectedSection.classList.remove("hidden");
         selectedSection.classList.add("active");
     }
 
@@ -20,7 +22,10 @@ function showSection(id) {
     const index = sectionNames.indexOf(id);
 
     if (index !== -1) {
-        document.querySelectorAll(".nav")[index].classList.add("active");
+        const navButtons = document.querySelectorAll(".nav");
+        if (navButtons[index]) {
+            navButtons[index].classList.add("active");
+        }
     }
 }
 
@@ -337,26 +342,21 @@ const quizData = {
 };
 
 
-// QUIZ MENU
+// QUIZ MENU AND QUIZ FUNCTIONS
 let currentQuiz = [];
 let currentSubject = "";
 
 function showQuizMenu() {
+    const menu = document.getElementById("quizMenu");
     const area = document.getElementById("quizArea");
 
-    area.innerHTML = `
-        <div class="card">
-            <h3>Choose Your Quiz</h3>
-            <button onclick="selectQuiz('python')">Python Basics</button>
-            <button onclick="selectQuiz('ai')">Artificial Intelligence</button>
-            <button onclick="selectQuiz('html')">HTML & CSS</button>
-            <button onclick="selectQuiz('dbms')">DBMS</button>
-        </div>
-    `;
+    if (menu) {
+        menu.style.display = "block";
+    }
+
+    area.innerHTML = "";
 }
 
-
-// OPEN QUIZ
 function selectQuiz(subject) {
     currentSubject = subject;
     currentQuiz = quizData[subject];
@@ -364,6 +364,11 @@ function selectQuiz(subject) {
     if (!currentQuiz) {
         alert("Quiz not found!");
         return;
+    }
+
+    const menu = document.getElementById("quizMenu");
+    if (menu) {
+        menu.style.display = "none";
     }
 
     const area = document.getElementById("quizArea");
@@ -390,7 +395,7 @@ function selectQuiz(subject) {
             radio.value = optionIndex;
 
             label.appendChild(radio);
-            label.appendChild(document.createTextNode(option));
+            label.appendChild(document.createTextNode(" " + option));
 
             card.appendChild(label);
         });
@@ -421,7 +426,7 @@ function checkQuiz() {
 
     currentQuiz.forEach((question, index) => {
         const selected = document.querySelector(
-            `input[name="q${index}"]:checked`
+            `#quizArea input[name="q${index}"]:checked`
         );
 
         if (!selected) {
@@ -447,7 +452,7 @@ function checkQuiz() {
     });
 
     const submitButton = document.querySelector(
-        '#quizArea button'
+        "#quizArea button"
     );
 
     if (submitButton) {
@@ -473,6 +478,7 @@ function addTask() {
     }
 
     const li = document.createElement("li");
+
     const span = document.createElement("span");
     span.textContent = task;
 
@@ -488,7 +494,7 @@ function addTask() {
 }
 
 
-// SHOW QUIZ MENU WHEN PAGE LOADS
+// INITIALISE PAGE
 document.addEventListener("DOMContentLoaded", function () {
     showQuizMenu();
 });
