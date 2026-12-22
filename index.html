@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI StudyMate - Smart Learning Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>📚 StudyMate</h2>
+        <p class="tagline">Your learning companion</p>
+
+        <button class="nav active" onclick="showSection('home')">🏠 Dashboard</button>
+        <button class="nav" onclick="showSection('chat')">💬 Study Assistant</button>
+        <button class="nav" onclick="showSection('notes')">📝 Study Notes</button>
+        <button class="nav" onclick="showSection('quiz')">🧠 Take a Quiz</button>
+        <button class="nav" onclick="showSection('planner')">📅 Study Planner</button>
+
+        <div class="sidebar-bottom">
+            <p>SDG 4</p>
+            <small>Quality Education</small>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header>
+            <div>
+                <h1>Welcome to StudyMate! 👋</h1>
+                <p>Your personal learning space</p>
+            </div>
+            <div class="profile">👩‍🎓</div>
+        </header>
+
+        <section id="home" class="section">
+            <div class="hero">
+                <h2>Learn smarter, not harder! ✨</h2>
+                <p>Ask questions, explore topics and prepare for your exams.</p>
+                <button onclick="showSection('chat')">Start Learning →</button>
+            </div>
+
+            <h2 class="section-title">Your Study Tools</h2>
+
+            <div class="cards">
+                <div class="card" onclick="showSection('chat')">
+                    <span>💬</span>
+                    <h3>Study Assistant</h3>
+                    <p>Ask academic questions.</p>
+                </div>
+
+                <div class="card" onclick="showSection('notes')">
+                    <span>📝</span>
+                    <h3>Study Notes</h3>
+                    <p>Explore simple revision notes.</p>
+                </div>
+
+                <div class="card" onclick="showSection('quiz')">
+                    <span>🧠</span>
+                    <h3>Practice Quiz</h3>
+                    <p>Test your knowledge.</p>
+                </div>
+
+                <div class="card" onclick="showSection('planner')">
+                    <span>📅</span>
+                    <h3>Study Planner</h3>
+                    <p>Organise your daily studies.</p>
+                </div>
+            </div>
+
+            <div class="quote">
+                "Education is the key to a better future." 💜
+            </div>
+        </section>
+
+        <section id="chat" class="section hidden">
+            <h2>💬 Study Assistant</h2>
+            <p>Ask me a question about your studies!</p>
+
+            <div id="chatBox" class="chat-box">
+                <div class="bot-message">
+                    Hello! I'm StudyMate. Ask me something about
+                    Python, AI, HTML, CSS or computer science!
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input id="userInput" type="text"
+                placeholder="Type your question here..."
+                onkeydown="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+            <small class="disclaimer">Answers are generated using a local educational knowledge base and text matching.</small>
+        </section>
+
+        <section id="notes" class="section hidden">
+            <h2>📝 Study Notes</h2>
+            <p>Choose a subject to explore revision notes.</p>
+
+            <div class="notes-grid">
+                <div class="note-card" onclick="showNote('python')">🐍 Python Basics</div>
+                <div class="note-card" onclick="showNote('ai')">🤖 Artificial Intelligence</div>
+                <div class="note-card" onclick="showNote('html')">🌐 HTML Basics</div>
+                <div class="note-card" onclick="showNote('dbms')">💾 DBMS</div>
+            </div>
+
+            <div id="noteContent" class="note-content">
+                Select a subject to view notes.
+            </div>
+        </section>
+
+       <section id="quiz" class="section hidden">
+    <h2>🧠 Knowledge Quiz</h2>
+    <p>Choose a subject and test yourself!</p>
+
+    <h3>Choose Your Quiz 📚</h3>
+    <p>Select a subject to test your knowledge.</p>
+
+    <div class="quiz-subjects">
+        <button onclick="selectQuiz('python')">
+            🐍 Python Basics
+        </button>
+
+        <button onclick="selectQuiz('ai')">
+            🤖 Artificial Intelligence
+        </button>
+
+        <button onclick="selectQuiz('html')">
+            🌐 HTML & CSS
+        </button>
+
+        <button onclick="selectQuiz('dbms')">
+            💾 DBMS
+        </button>
+    </div>
+
+    <div id="quizArea"></div>
+</section>
+
+        <section id="planner" class="section hidden">
+            <h2>📅 My Study Planner</h2>
+            <p>Write down the tasks you want to complete.</p>
+
+            <div class="planner-input">
+                <input id="taskInput" placeholder="Enter your study task...">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <ul id="taskList"></ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
